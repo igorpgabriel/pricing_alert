@@ -1,0 +1,21 @@
+<form id="monitorForm">
+    <input type="text" id="url" placeholder="URL do Produto" required>
+    <input type="email" id="email" placeholder="Seu e-mail" required>
+    <input type="number" id="preco" placeholder="Preço Alvo" required>
+    <button type="button" onclick="enviarDados()">Ativar Monitor</button>
+</form>
+
+<script>
+function enviarDados() {
+    const dados = {
+        url: document.getElementById('url').value,
+        email: document.getElementById('email').value,
+        preco: document.getElementById('preco').value
+    };
+    
+    fetch('https://yb8piqfg8l.execute-api.us-east-1.amazonaws.com/v1/monitorar', { // <-- adicionei o /monitorar
+        method: 'POST',
+        body: JSON.stringify(dados)
+    }).then(res => alert('Monitoramento ativo!'));
+}
+</script>
